@@ -1,8 +1,16 @@
 import { UsersIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import Link from "next/link";
+interface Cabin{
+  id:number;
+  name:string;
+  maxCapacity:number;
+  regularPrice:number;
+  discount:number;
+  image:string;
+}
 
-function CabinCard({ cabin }) {
+function CabinCard({ cabin }:{cabin:Cabin}) {
   const { id, name, maxCapacity, regularPrice, discount, image } = cabin;
 
   return (

@@ -2,7 +2,7 @@ import { eachDayOfInterval } from 'date-fns';
 
 /////////////
 // GET
-import {supabase} from "./supabase"
+import { supabase } from "./supabase"
 import { notFound } from 'next/navigation';
 
 export async function getCabin(id) {
@@ -38,9 +38,9 @@ export async function getCabinPrice(id) {
 }
 
 export const getCabins = async function () {
-  const { data, error } = await supabase
+  const { data, error} = await supabase
     .from('cabins')
-    .select('id, name, maxCapacity, regularPrice, discount, image')
+    .select('id, name, maxCapacity, regularPrice, discount, image',{count:"exact"})
     .order('name');
 
   if (error) {
