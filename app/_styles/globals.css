@@ -1,4 +1,5 @@
 @import "tailwindcss";
+/* @import "react-day-picker/style.css"; */
 @theme{
   --color-primary-50: #E1E8EF;
   --color-primary-100: #D4DEE7;
@@ -54,9 +55,16 @@
 }
 
 /* For data picker */
-.rdp {
-  --rdp-cell-size: 32px !important;
+
+.rdp-root{
   --rdp-accent-color: theme('colors.accent.500') !important;
-  --rdp-background-color: theme('colors.accent.600') !important;
+  --rdp-accent-background-color: theme('colors.accent.600') !important;
+
+  /* Replaces --rdp-cell-size */
+  --rdp-day-height: 30px !important;
+  --rdp-day-width: 30px !important;
+  --rdp-day_button-height: 35px !important;
+  --rdp-day_button-width: 35px !important;
+  
   margin: 0 !important;
 }

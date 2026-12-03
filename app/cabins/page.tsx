@@ -1,12 +1,19 @@
 import { Suspense } from "react";
 import CabinList from "../_components/CabinList";
 import Spinner from "../_components/Spinner";
+import Filter from "../_components/Filter";
+import ReservationReminder from "../_components/ReservationReminder";
+
 export const metadata = {
     title:"Cabins"
 }
 // export const revalidate = 0;
-export default function Page() {
- 
+type PageProps = {
+  searchParams:Promise<{[key:string]:string}>
+}
+export default async function Page({searchParams}:PageProps) {
+  const params = await searchParams;
+  const filter = params?.capacity ?? "all";
   return (
     <div>
       <h1 className="text-4xl mb-5 text-accent-400 font-medium">
@@ -20,8 +27,13 @@ export default function Page() {
         away from home. The perfect spot for a peaceful, calm vacation. Welcome
         to paradise.
       </p>
-      <Suspense fallback={<Spinner/>}>
-        <CabinList/>
+
+    <div className="flex justify-end mb-8">
+        <Filter/>
+    </div>
+      <Suspense fallback={<Spinner/>} key={filter}>
+        <CabinList filter={filter}/>
+        <ReservationReminder/>
       </Suspense>
     </div>
   );

@@ -2,6 +2,7 @@ import "@/app/_styles/globals.css"
 import { Metadata } from "next";
 import {Josefin_Sans} from "next/font/google"
 import Header from "./_components/Header";
+import { ReservationProvider } from "./_components/ReservationContext";
 export const metadata: Metadata = {
   title: {
     template: '%s | The wild oasis',
@@ -27,7 +28,9 @@ export default function RootLayout({
       <Header/>
       <div className="flex-1 px-8 py-12 grid">
         <main className="max-w-7xl mx-auto w-full">
+          <ReservationProvider>
           {children}
+          </ReservationProvider>
         </main>  
       </div>
       </body>
